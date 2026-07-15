@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7LKPNNWZJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F7LKPNNWZJ');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suta Dhamma Diploma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Suta Dhamma">
+    <meta name="theme-color" content="#ffd04a">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/LDh3jzBD/Sayadaw-nandamalabhivamsa.jpg">
+    <style>
+        :root {
+            --gold: #ffd04a;
+            --gold-light: #ffe98a;
+            --gold-dim: #c49a1a;
+            --deep: #0d0a1a;
+            --surface: #15112a;
+            --surface2: #1e1838;
+            --border: rgba(255,208,74,0.3);
+            --text: #f5eedc;
+            --text-dim: #b0a888;
+            --primary: #ffd04a;
+            --ruby: #e0445a;
+        }
+
+        [data-theme="light"] {
+            --deep: #f5f0e8;
+            --surface: #fffdf7;
+            --surface2: #f0e8d4;
+            --border: rgba(180,130,0,0.25);
+            --text: #1a1000;
+            --text-dim: #6a5020;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            background: var(--deep);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background 0.4s, color 0.4s;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 20% 10%, rgba(255,208,74,0.13) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(130,70,220,0.13) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── SPLASH ── */
+        #splash {
+            position: fixed; inset: 0;
+            background: #08051a;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 99999;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+        #splash.hide-splash {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-ring {
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background: linear-gradient(#08051a, #08051a) padding-box,
+                        linear-gradient(135deg, var(--gold), #9a50ff, var(--gold)) border-box;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 24px;
+            animation: pulse-ring 2s ease infinite;
+            position: relative;
+        }
+        .splash-ring img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+        .splash-ring::after {
+            content: ''; position: absolute; inset: -8px; border-radius: 50%;
+            border: 1px solid rgba(201,168,76,0.2);
+            animation: pulse-ring 2s ease infinite 0.5s;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.03); }
+        }
+        .splash-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; }
+        .splash-sub { color: var(--text-dim); font-size: 0.85rem; margin-top: 8px; }
+        .splash-bar {
+            width: 160px; height: 2px; background: rgba(201,168,76,0.2);
+            margin-top: 32px; border-radius: 2px; overflow: hidden;
+        }
+        .splash-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+            border-radius: 2px;
+            animation: bar-fill 2.8s ease forwards;
+        }
+        @keyframes bar-fill { to { width: 100%; } }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(13,10,26,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        [data-theme="light"] nav { background: rgba(255,253,247,0.88); }
+
+        .nav-inner {
+            max-width: 640px; margin: 0 auto;
+            padding: 14px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-left { display: flex; align-items: center; gap: 14px; }
+        .logo-ring {
+            width: 46px; height: 46px; border-radius: 50%;
+            border: 2px solid var(--gold);
+            overflow: hidden; flex-shrink: 0;
+        }
+        .logo-ring img { width: 100%; height: 100%; object-fit: cover; }
+        .nav-titles strong { display: block; font-size: 1rem; color: var(--text); }
+        .nav-titles span { font-size: 0.75rem; color: var(--gold); letter-spacing: 1px; }
+
+        .theme-btn {
+            background: var(--surface2); border: 1px solid var(--border);
+            border-radius: 50%; width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.1rem; transition: 0.3s;
+        }
+        .theme-btn:hover { border-color: var(--gold); transform: rotate(20deg); }
+
+        /* ── MAIN ── */
+        .container { max-width: 640px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+        .hero {
+            text-align: center;
+            padding: 48px 0 36px;
+        }
+        .hero-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.3;
+            text-shadow: 0 0 50px rgba(255,208,74,0.5), 0 0 100px rgba(255,208,74,0.2);
+        }
+        .hero-divider {
+            display: flex; align-items: center; gap: 12px;
+            margin: 20px auto; max-width: 260px;
+        }
+        .hero-divider::before, .hero-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-dim));
+        }
+        .hero-divider::after { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+        .hero-divider span { color: var(--gold); font-size: 1rem; }
+
+        /* ── TABS ── */
+        .tabs {
+            display: flex; gap: 8px;
+            margin-bottom: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 6px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            flex: 1; min-width: calc(33% - 8px); padding: 10px 8px;
+            border: none; border-radius: 12px;
+            background: transparent; color: var(--text-dim);
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            font-weight: 700; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+            color: #0d0a1a;
+            box-shadow: 0 4px 20px rgba(255,208,74,0.45);
+        }
+        .tab-btn:not(.active):hover { color: var(--gold); }
+
+        /* ── LESSON CARDS ── */
+        #list { padding-bottom: 40px; }
+
+        .lesson-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        .lesson-card:hover {
+            border-color: rgba(255,208,74,0.55);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(255,208,74,0.12);
+        }
+
+        .card-top {
+            display: flex; align-items: center; gap: 16px;
+            padding: 16px 18px;
+            cursor: pointer;
+        }
+        .num-box {
+            min-width: 40px; height: 40px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--surface2), var(--deep));
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: var(--gold); font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .lesson-text { color: var(--text); font-weight: 600; font-size: 1rem; flex: 1; }
+        .card-arrow { color: var(--text-dim); font-size: 1.1rem; transition: transform 0.3s; }
+        .lesson-card:hover .card-arrow { transform: translateX(4px); color: var(--gold); }
+
+        /* Download buttons bar */
+        .card-actions {
+            display: flex; gap: 0;
+            border-top: 1px solid var(--border);
+        }
+        .dl-btn {
+            flex: 1; padding: 11px 12px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            border: none; background: transparent;
+            color: var(--text-dim); font-family: 'Noto Sans Myanmar', sans-serif;
+            font-size: 0.82rem; cursor: pointer;
+            transition: background 0.25s, color 0.25s;
+            text-decoration: none;
+        }
+        .dl-btn:first-child { border-right: 1px solid var(--border); }
+        .dl-btn:hover { background: rgba(201,168,76,0.08); color: var(--gold); }
+        .dl-btn .dl-icon { font-size: 1rem; }
+
+        /* ── PLAYER PAGE ── */
+        #player-page {
+            position: fixed; inset: 0;
+            background: var(--deep);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+        #player-page.hidden { display: none; }
+
+        .player-inner { max-width: 640px; margin: 0 auto; padding: 20px 20px 60px; }
+
+        .player-header {
+            display: flex; align-items: center; gap: 14px;
+            margin-bottom: 24px;
+        }
+        .close-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--surface); border: 1px solid var(--border);
+            color: var(--text); font-size: 1.1rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; transition: 0.2s;
+        }
+        .close-btn:hover { border-color: var(--ruby); color: var(--ruby); }
+        .player-title-wrap { flex: 1; }
+        .player-label { font-size: 0.7rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+        #p-title { font-size: 1.1rem; color: var(--text); font-weight: 600; }
+
+        /* Custom Audio Player */
+        .audio-wrap {
+            background: linear-gradient(135deg, #1a1530, #0f0c20);
+            border: 1px solid rgba(255,208,74,0.35);
+            border-radius: 20px;
+            padding: 20px 20px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 40px rgba(255,208,74,0.08);
+        }
+        .cp-time-row {
+            display: flex; justify-content: space-between;
+            font-size: 0.78rem; color: var(--gold); font-weight: 600;
+            margin-bottom: 8px; letter-spacing: 0.5px;
+        }
+        .cp-seek-wrap {
+            margin-bottom: 18px; cursor: pointer; padding: 6px 0;
+        }
+        .cp-seek-bg {
+            height: 5px; border-radius: 99px;
+            background: rgba(255,208,74,0.15);
+            position: relative;
+        }
+        .cp-seek-fill {
+            height: 100%; border-radius: 99px; width: 0%;
+            background: linear-gradient(90deg, #c49a1a, #ffd04a, #ffe98a);
+            transition: width 0.2s linear;
+            position: relative;
+        }
+        .cp-seek-thumb {
+            width: 14px; height: 14px; border-radius: 50%;
+            background: #ffd04a;
+            box-shadow: 0 0 8px rgba(255,208,74,0.8);
+            position: absolute; top: 50%; left: 0%;
+            transform: translate(-50%, -50%);
+            transition: left 0.2s linear;
+            pointer-events: none;
+        }
+        .cp-controls {
+            display: flex; align-items: center; gap: 10px; justify-content: center;
+        }
+        .cp-btn {
+            border: none; cursor: pointer; font-family: 'Noto Sans Myanmar', sans-serif;
+            font-weight: 700; transition: all 0.2s; border-radius: 12px;
+        }
+        .cp-play {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: linear-gradient(135deg, #c49a1a, #ffd04a);
+            color: #0d0a1a; font-size: 1.3rem;
+            box-shadow: 0 0 20px rgba(255,208,74,0.45);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cp-play:hover { box-shadow: 0 0 32px rgba(255,208,74,0.7); transform: scale(1.07); }
+        .cp-skip {
+            background: rgba(255,208,74,0.1); color: var(--gold);
+            border: 1px solid rgba(255,208,74,0.25);
+            padding: 8px 14px; font-size: 0.78rem;
+        }
+        .cp-skip:hover { background: rgba(255,208,74,0.2); }
+        .cp-vol-wrap {
+            display: flex; align-items: center; gap: 6px; margin-left: auto;
+        }
+        .cp-vol-icon { cursor: pointer; font-size: 1rem; }
+        .cp-vol {
+            -webkit-appearance: none; appearance: none;
+            width: 70px; height: 4px; border-radius: 99px;
+            background: rgba(255,208,74,0.2); outline: none; cursor: pointer;
+        }
+        .cp-vol::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 13px; height: 13px;
+            border-radius: 50%; background: var(--gold);
+            box-shadow: 0 0 6px rgba(255,208,74,0.6);
+        }
+
+        /* Player download buttons */
+        .player-downloads {
+            display: flex; gap: 10px; margin-bottom: 20px;
+        }
+        .pdl-btn {
+            flex: 1; padding: 12px 16px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            border-radius: 14px; text-decoration: none;
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            font-size: 0.85rem; font-weight: 600;
+            transition: all 0.25s; border: 1px solid var(--border);
+        }
+        .pdl-audio {
+            background: rgba(255,208,74,0.15); color: var(--gold);
+            border-color: rgba(255,208,74,0.45);
+        }
+        .pdl-audio:hover { background: rgba(255,208,74,0.28); box-shadow: 0 4px 20px rgba(255,208,74,0.3); }
+        .pdl-pdf {
+            background: rgba(140,80,255,0.15); color: #c49aff;
+            border-color: rgba(140,80,255,0.4);
+        }
+        .pdl-pdf:hover { background: rgba(140,80,255,0.28); box-shadow: 0 4px 20px rgba(140,80,255,0.3); }
+
+        .pdf-label { font-size: 0.7rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+        #pdf-wrap {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--surface);
+            position: relative;
+            min-height: 72vh;
+        }
+        .pdf-viewer {
+            width: 100%; height: 72vh;
+            border: none;
+            display: block;
+        }
+        #pdf-loading {
+            position: absolute;
+            inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: var(--surface);
+            z-index: 10;
+            transition: opacity 0.4s ease;
+        }
+        #pdf-loading.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .pdf-spinner {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 3px solid rgba(255,208,74,0.2);
+            border-top-color: var(--gold);
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .pdf-action-btn {
+            display: inline-block; padding: 10px 22px;
+            background: rgba(255,208,74,0.1);
+            color: var(--gold); border: 1px solid rgba(255,208,74,0.35);
+            border-radius: 12px; font-weight: 700; font-size: 0.85rem;
+            cursor: pointer; text-decoration: none;
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            transition: background 0.2s;
+        }
+        .pdf-action-btn:hover { background: rgba(255,208,74,0.2); }
+        .pdf-action-gold {
+            background: linear-gradient(135deg,#c49a1a,#ffd04a);
+            color: #0d0a1a; border: none;
+        }
+        .pdf-action-gold:hover { opacity: 0.9; }
+
+        /* Animations on load */
+        .lesson-card { animation: card-in 0.35s ease both; }
+        @keyframes card-in {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .img-fix { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* ── BOOKSTORE GRID (new UI) ── */
+        .shop-search-wrap {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .shop-search-icon {
+            position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+            color: var(--text-dim); font-size: 0.95rem; pointer-events: none;
+        }
+        #book-search {
+            width: 100%; padding: 13px 16px 13px 42px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 14px; color: var(--text);
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            font-size: 0.88rem; outline: none;
+            transition: border-color 0.2s;
+        }
+        #book-search:focus { border-color: var(--gold); }
+        #book-search::placeholder { color: var(--text-dim); }
+
+        .shop-filter-row {
+            display: flex; gap: 8px; overflow-x: auto;
+            padding-bottom: 4px; margin-bottom: 18px;
+            scrollbar-width: none;
+        }
+        .shop-filter-row::-webkit-scrollbar { display: none; }
+        .shop-filter-chip {
+            flex-shrink: 0; padding: 8px 16px;
+            border-radius: 20px; border: 1px solid var(--border);
+            background: var(--surface); color: var(--text-dim);
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            font-size: 0.8rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; white-space: nowrap;
+        }
+        .shop-filter-chip.active {
+            background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+            color: #0d0a1a; border-color: transparent;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 9px;
+        }
+        .book-tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.25s, transform 0.2s, box-shadow 0.3s;
+            display: flex; flex-direction: column;
+            position: relative;
+        }
+        .book-tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,208,74,0.15);
+        }
+        .book-tile.selected {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 1px var(--gold), 0 8px 20px rgba(255,208,74,0.2);
+        }
+        .book-cover-wrap {
+            position: relative;
+            width: 100%; aspect-ratio: 3 / 4;
+            background: linear-gradient(135deg, var(--surface2), var(--deep));
+            overflow: hidden;
+        }
+        .book-cover-wrap img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .book-badge-price {
+            position: absolute; top: 5px; left: 5px;
+            background: rgba(13,10,26,0.72);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,208,74,0.4);
+            color: var(--gold);
+            font-size: 0.56rem; font-weight: 700;
+            padding: 3px 6px; border-radius: 6px;
+            display: flex; align-items: center; gap: 3px;
+            max-width: calc(100% - 30px);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .book-check-circle {
+            position: absolute; top: 5px; right: 5px;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: rgba(13,10,26,0.55);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255,255,255,0.35);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.65rem; color: transparent;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .book-tile.selected .book-check-circle {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #0d0a1a;
+        }
+        .book-cover-fade {
+            position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+            background: linear-gradient(to top, rgba(13,10,26,0.9), transparent);
+            pointer-events: none;
+        }
+        .book-info {
+            padding: 7px 8px 9px;
+        }
+        .book-name {
+            font-size: 0.68rem; font-weight: 700; color: var(--text);
+            line-height: 1.3;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 1.75em;
+        }
+        .book-sub-row {
+            display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+            margin-top: 5px;
+        }
+        .book-price-text {
+            font-size: 0.66rem; font-weight: 700; color: var(--gold);
+        }
+        .book-select-tag {
+            font-size: 0.58rem; font-weight: 700; color: var(--text-dim);
+        }
+        .book-tile.selected .book-select-tag { color: var(--gold); }
+
+        .shop-empty {
+            grid-column: 1 / -1;
+            text-align: center; padding: 40px 10px; color: var(--text-dim); font-size: 0.85rem;
+        }
+
+        /* ── MINI PLAYER (background playback bar) ── */
+        #mini-player {
+            position: fixed; left: 12px; right: 12px; bottom: 78px; z-index: 900;
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(24, 19, 46, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,208,74,0.3);
+            border-radius: 16px;
+            padding: 9px 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,208,74,0.08);
+            cursor: pointer;
+            animation: miniSlideUp 0.35s ease;
+        }
+        #mini-player.hidden { display: none; }
+        @keyframes miniSlideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to   { transform: translateY(0); opacity: 1; }
+        }
+        #mini-art {
+            width: 42px; height: 42px; border-radius: 10px; object-fit: cover;
+            flex-shrink: 0; border: 1px solid rgba(255,208,74,0.35);
+        }
+        .mini-info { flex: 1; min-width: 0; }
+        #mini-title {
+            font-size: 0.8rem; font-weight: 600; color: var(--text);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .mini-bar-bg {
+            width: 100%; height: 3px; border-radius: 2px;
+            background: rgba(255,255,255,0.12); margin-top: 6px; overflow: hidden;
+        }
+        .mini-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+            border-radius: 2px; transition: width 0.2s linear;
+        }
+        .mini-btn {
+            width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg, #c49a1a, #ffd04a);
+            color: #0d0a1a; border: none; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+
+        /* ── COURSE / POST FEED (Facebook-style) ── */
+        .post-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        .post-header {
+            display: flex; align-items: center; gap: 10px;
+            padding: 14px 16px 10px;
+        }
+        .post-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            object-fit: cover; flex-shrink: 0;
+            border: 1px solid rgba(255,208,74,0.35);
+        }
+        .post-header-text { flex: 1; min-width: 0; }
+        .post-app-name { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+        .post-date { font-size: 0.72rem; color: var(--text-dim); margin-top: 1px; }
+        .post-title {
+            padding: 2px 16px 8px;
+            font-size: 0.98rem; font-weight: 700; color: var(--gold);
+            line-height: 1.4;
+        }
+        .post-desc {
+            padding: 0 16px 12px;
+            font-size: 0.87rem; color: var(--text); line-height: 1.65;
+            white-space: pre-wrap; word-break: break-word;
+        }
+        .post-desc.clamped {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .post-seemore {
+            display: inline-block;
+            margin: -4px 0 10px 16px;
+            font-size: 0.83rem; font-weight: 700; color: var(--gold);
+            cursor: pointer; background: none; border: none; font-family: inherit;
+            padding: 0;
+        }
+        .post-desc a {
+            color: #6db8ff; text-decoration: underline; word-break: break-all;
+        }
+        .post-images {
+            display: grid; gap: 3px;
+            width: 100%;
+        }
+        .post-images.n1 { grid-template-columns: 1fr; }
+        .post-images.n2 { grid-template-columns: 1fr 1fr; }
+        .post-images.n3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+        .post-images.n3 img:first-child { grid-row: span 2; }
+        .post-images.nmany { grid-template-columns: 1fr 1fr; }
+        .post-images img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            background: var(--surface2);
+            cursor: pointer;
+        }
+        .post-images.n1 img { max-height: 420px; }
+        .post-images:not(.n1) img { aspect-ratio: 1/1; }
+        .post-more-overlay {
+            position: relative;
+        }
+        .post-more-overlay::after {
+            content: attr(data-more);
+            position: absolute; inset: 0;
+            background: rgba(13,10,26,0.6);
+            color: #fff; font-size: 1.3rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .post-empty {
+            text-align: center; padding: 50px 10px; color: var(--text-dim); font-size: 0.85rem;
+        }
+
+        /* Lightbox for viewing full images */
+        #img-lightbox {
+            position: fixed; inset: 0; z-index: 3000;
+            background: rgba(5,3,14,0.94);
+            display: none; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        #img-lightbox.show { display: flex; }
+        #img-lightbox img {
+            max-width: 100%; max-height: 90vh; border-radius: 10px;
+            object-fit: contain;
+        }
+        #img-lightbox-close {
+            position: absolute; top: 18px; right: 18px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; font-size: 1.2rem; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+    <div class="splash-ring">
+        <img src="https://i.ibb.co/LDh3jzBD/Sayadaw-nandamalabhivamsa.jpg" alt="logo">
+    </div>
+    <div class="splash-title">University of Wisdom Land</div>
+    <div class="splash-sub">သုတဓမ္မ ဒီပလိုမာ</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <div class="nav-left">
+            <div class="logo-ring">
+                <img src="https://i.ibb.co/LDh3jzBD/Sayadaw-nandamalabhivamsa.jpg" alt="logo" class="img-fix">
+            </div>
+            <div class="nav-titles">
+                <strong>Suta Dhamma Diploma</strong>
+                <span>University Of Wisdom Land</span>
+            </div>
+        </div>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main class="container">
+    <div class="hero">
+        <div class="hero-label">Diploma Course</div>
+        <h1 class="hero-title">သုတဓမ္မ ဒီပလိုမာ</h1>
+        <div class="hero-divider"><span>❋</span></div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" id="b1" onclick="load(1)">Level 1</button>
+        <button class="tab-btn" id="b2" onclick="load(2)">Level 2</button>
+        <button class="tab-btn" id="b3" onclick="load(3)">Level 3</button>
+        <button class="tab-btn" id="b-shop" onclick="openShop()">စာအုပ်ဆိုင်</button>
+        <button class="tab-btn" id="b-center" onclick="openCenter()">Old Q</button>
+        <button class="tab-btn" id="b-courses" onclick="openCourses()">News</button>
+    </div>
+
+    <div id="list"></div>
+
+    <!-- SHOP TAB CONTENT -->
+    <div id="shop-page" style="display:none;padding-bottom:40px;">
+      <div class="shop-search-wrap">
+        <span class="shop-search-icon">🔍</span>
+        <input id="book-search" type="text" placeholder="စာအုပ်ရှာဖွေပါ..." oninput="renderBooks()">
+      </div>
+      <div class="shop-filter-row" id="shop-filter-row">
+        <button class="shop-filter-chip active" data-filter="all" onclick="setBookFilter('all')">အားလုံး</button>
+        <button class="shop-filter-chip" data-filter="diploma" onclick="setBookFilter('diploma')">ဒီပလိုမာ</button>
+        <button class="shop-filter-chip" data-filter="other" onclick="setBookFilter('other')">အခြားစာအုပ်</button>
+        <button class="shop-filter-chip" data-filter="selected" onclick="setBookFilter('selected')">ရွေးထားသော</button>
+      </div>
+      <div id="book-list" class="book-grid" style="margin-bottom:24px;"></div>
+
+      <!-- Floating "continue to form" bar -->
+      <div id="shop-continue-bar" style="display:none;position:sticky;bottom:14px;z-index:50;margin-bottom:18px;">
+        <button onclick="showOrderForm()" style="width:100%;padding:14px;background:linear-gradient(135deg,#c49a1a,#ffd04a);color:#0d0a1a;border:none;border-radius:14px;font-size:0.92rem;font-weight:700;font-family:'Noto Sans Myanmar',sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(255,208,74,0.35);display:flex;align-items:center;justify-content:center;gap:8px;">
+          <span id="shop-continue-count">0 ခု ရွေးထားသည်</span> · Order ဆက်တင်မည် →
+        </button>
+      </div>
+
+      <div id="order-form-wrap" style="display:none;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <button onclick="hideOrderForm()" style="width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:1rem;flex-shrink:0;">←</button>
+          <div style="font-size:0.85rem;color:var(--text-dim);">ရွေးထားသော စာအုပ်များအတွက် အချက်အလက်ဖြည့်ပါ</div>
+        </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;">
+        <div style="font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:16px;">🛒 Order Form</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:4px;">နာမည် *</label>
+            <input id="sh-name" type="text" placeholder="နာမည်ထည့်ပါ" style="width:100%;padding:11px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Myanmar',sans-serif;font-size:0.88rem;outline:none;">
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:4px;">ဖုန်းနံပါတ် *</label>
+            <input id="sh-phone" type="tel" placeholder="09xxxxxxxxx" style="width:100%;padding:11px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Myanmar',sans-serif;font-size:0.88rem;outline:none;">
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:4px;">လိပ်စာ *</label>
+            <textarea id="sh-address" placeholder="လိပ်စာ အပြည့်အစုံထည့်ပါ" rows="3" style="width:100%;padding:11px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Myanmar',sans-serif;font-size:0.88rem;outline:none;resize:none;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:4px;">ရွေးထားသော စာအုပ်များ</label>
+            <div id="sh-selected-books" style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:0.83rem;color:var(--text-dim);min-height:40px;">အပေါ်မှ စာအုပ်ရွေးပါ ↑</div>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:4px;">မှတ်ချက် (ရှိရင်)</label>
+            <input id="sh-note" type="text" placeholder="အပိုတောင်းဆိုချက်" style="width:100%;padding:11px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Myanmar',sans-serif;font-size:0.88rem;outline:none;">
+          </div>
+        </div>
+
+        <!-- PAYMENT SECTION -->
+        <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:18px;">
+          <div style="font-size:0.95rem;font-weight:700;color:var(--gold);margin-bottom:14px;">💳 ငွေလွှဲပါ</div>
+
+          <!-- KBZ Pay -->
+          <div id="pay-kbz" onclick="selectPayment('kbz')" style="display:flex;align-items:center;gap:12px;padding:13px 15px;background:var(--surface2);border:2px solid var(--border);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;">
+            <div style="width:40px;height:40px;border-radius:10px;background:#00AEEF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🏦</div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem;font-weight:700;color:var(--text);">KBZ Pay</div>
+              <div id="kbz-detail" style="font-size:0.8rem;color:var(--text-dim);margin-top:2px;">09453301116 · Daw Moe Kyi</div>
+            </div>
+            <div id="pcheck-kbz" style="width:22px;height:22px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all 0.2s;"></div>
+          </div>
+
+          <!-- Wave Pay -->
+          <div id="pay-wave" onclick="selectPayment('wave')" style="display:flex;align-items:center;gap:12px;padding:13px 15px;background:var(--surface2);border:2px solid var(--border);border-radius:12px;margin-bottom:16px;cursor:pointer;transition:all 0.2s;">
+            <div style="width:40px;height:40px;border-radius:10px;background:#F7941D;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🌊</div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem;font-weight:700;color:var(--text);">Wave Pay</div>
+              <div id="wave-detail" style="font-size:0.8rem;color:var(--text-dim);margin-top:2px;">09453301116 · Aung Thein Lin</div>
+            </div>
+            <div id="pcheck-wave" style="width:22px;height:22px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all 0.2s;"></div>
+          </div>
+
+          <!-- Screenshot upload -->
+          <label style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:6px;">💰 လွှဲပြီးသား Screenshot တင်ပါ *</label>
+          <label for="sh-screenshot" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;background:var(--surface2);border:2px dashed var(--border);border-radius:12px;cursor:pointer;transition:border-color 0.2s;" id="screenshot-label">
+            <span style="font-size:1.6rem;">📷</span>
+            <span id="screenshot-text" style="font-size:0.82rem;color:var(--text-dim);">ဒီနေရာကို နှိပ်ပြီး ပုံတင်ပါ</span>
+            <input id="sh-screenshot" type="file" accept="image/*" style="display:none;" onchange="onScreenshot(this)">
+          </label>
+          <div id="screenshot-preview" style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;">
+            <img id="screenshot-img" style="width:100%;border-radius:10px;max-height:200px;object-fit:contain;background:rgba(0,0,0,0.2);">
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:12px 14px;background:rgba(255,208,74,0.07);border:1px solid rgba(255,208,74,0.2);border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.85rem;color:var(--text-dim);">စုစုပေါင်း</span>
+          <span id="sh-total" style="font-size:1.05rem;font-weight:700;color:var(--gold);">0 ကျပ်</span>
+        </div>
+        <button id="sh-submit-btn" onclick="submitOrder()" style="width:100%;margin-top:16px;padding:14px;background:linear-gradient(135deg,#c49a1a,#ffd04a);color:#0d0a1a;border:none;border-radius:12px;font-size:0.95rem;font-weight:700;font-family:'Noto Sans Myanmar',sans-serif;cursor:pointer;">
+          📨 Order တင်မည်
+        </button>
+        <div id="sh-msg" style="text-align:center;margin-top:12px;font-size:0.85rem;display:none;"></div>
+      </div>
+      </div>
+    </div>
+
+    <!-- OLD QUESTIONS TAB CONTENT -->
+    <div id="center-page" style="display:none;padding-bottom:40px;">
+
+      <!-- Level dropdown -->
+      <div style="margin-bottom:20px;">
+        <label style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:6px;">Level ရွေးပါ</label>
+        <select id="qn-level-select" onchange="onQnLevelChange()"
+                style="width:100%;padding:13px 16px;background:var(--surface);border:1px solid var(--border);
+                       border-radius:14px;color:var(--text);font-family:'Noto Sans Myanmar',sans-serif;
+                       font-size:0.92rem;font-weight:700;outline:none;cursor:pointer;
+                       appearance:none;-webkit-appearance:none;
+                       background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ffd04a%22 stroke-width=%223%22><polyline points=%226 9 12 15 18 9%22/></svg>');
+                       background-repeat:no-repeat;background-position:right 16px center;">
+          <option value="1">Level 1</option>
+          <option value="2">Level 2</option>
+          <option value="3">Level 3</option>
+        </select>
+      </div>
+
+      <!-- Question list -->
+      <div id="qn-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+    </div>
+
+    <!-- COURSES / POSTS TAB CONTENT -->
+    <div id="courses-page" style="display:none;padding-bottom:40px;">
+      <div id="course-feed" style="display:flex;flex-direction:column;gap:16px;"></div>
+    </div>
+</main>
+
+<!-- PLAYER PAGE -->
+<div id="player-page" class="hidden">
+    <div class="player-inner">
+        <div class="player-header">
+            <button class="close-btn" onclick="closePlayer()">✕</button>
+            <div class="player-title-wrap">
+                <div class="player-label">Now Playing</div>
+                <div id="p-title">Title</div>
+            </div>
+        </div>
+
+        <div class="audio-wrap">
+            <audio id="audio" preload="metadata" playsinline></audio>
+            <div class="cp-time-row">
+                <span id="cp-cur">0:00</span>
+                <span id="cp-dur">0:00</span>
+            </div>
+            <div class="cp-seek-wrap" id="cp-seek-wrap">
+                <div class="cp-seek-bg">
+                    <div class="cp-seek-fill" id="cp-fill"></div>
+                    <div class="cp-seek-thumb" id="cp-thumb"></div>
+                </div>
+            </div>
+            <div class="cp-controls">
+                <button class="cp-btn cp-skip" onclick="skipAudio(-10)">⏮ 10s</button>
+                <button class="cp-btn cp-play" id="cp-play" onclick="togglePlay()">▶</button>
+                <button class="cp-btn cp-skip" onclick="skipAudio(10)">10s ⏭</button>
+                <div class="cp-vol-wrap">
+                    <span class="cp-vol-icon" id="cp-vol-icon" onclick="toggleMute()">🔊</span>
+                    <input type="range" class="cp-vol" id="cp-vol" min="0" max="1" step="0.05" value="1">
+                </div>
+            </div>
+        </div>
+
+        <div class="player-downloads">
+            <a id="dl-audio" href="#" download class="pdl-btn pdl-audio">
+                <span>🎵</span> Audio Download
+            </a>
+            <a id="dl-pdf" href="#" download class="pdl-btn pdl-pdf">
+                <span>📄</span> PDF Download
+            </a>
+        </div>
+
+        <div class="pdf-label">📖 Lesson Notes</div>
+        <div id="pdf-wrap">
+            <div id="pdf-loading">
+                <div class="pdf-spinner"></div>
+                <div style="color:var(--text-dim); font-size:0.85rem; margin-top:12px;">PDF တင်နေသည်...</div>
+                <button onclick="reloadPdf()" class="pdf-action-btn" style="margin-top:16px;">🔄 Reload</button>
+            </div>
+            <iframe id="pdf" class="pdf-viewer"></iframe>
+            <div id="pdf-error" style="display:none; text-align:center; padding:30px 20px; flex-direction:column; align-items:center;">
+                <div style="font-size:2.5rem; margin-bottom:12px;">📄</div>
+                <div style="color:var(--text-dim); font-size:0.85rem; margin-bottom:20px;">PDF ဖွင့်မရပါ။</div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                    <button onclick="reloadPdf()" class="pdf-action-btn">🔄 Reload</button>
+                    <a id="pdf-open-btn" href="#" target="_blank" class="pdf-action-btn pdf-action-gold">🔗 Browser မှာဖွင့်</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MINI PLAYER (shows when audio is loaded but full player is closed) -->
+<div id="mini-player" class="hidden" onclick="reopenPlayer(event)">
+    <img id="mini-art" src="https://i.ibb.co/LDh3jzBD/Sayadaw-nandamalabhivamsa.jpg" alt="">
+    <div class="mini-info">
+        <div id="mini-title">Title</div>
+        <div class="mini-bar-bg"><div class="mini-bar-fill" id="mini-fill"></div></div>
+    </div>
+    <button class="mini-btn" id="mini-play" onclick="event.stopPropagation(); togglePlay();">⏸</button>
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div id="img-lightbox" onclick="closeLightbox()">
+    <button id="img-lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="img-lightbox-img" src="" alt="">
+</div>
+
+<script>
+    const lessonData = {
+        1: [
+            { t: "ဘဝခရီးဝယ်ရွေးချယ်ရမည့်လမ်း", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/001-UOWL-Sutadhamma-2007-07-25-bawakhayeewair.mp3", p: "https://dhammadownload.com/File-Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/UOWL-A4-Book1.pdf" },
+            { t: "မေတ္တသုတ်အနှစ်ချုပ်", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/004-UOWL-Sutadhamma-2009-12-20-MettaThoatAhNhitChoke.mp3", p: "https://gtg-drnandamala.s3.ap-southeast-1.amazonaws.com/wp-content/uploads/2022/01/14023742/%E1%80%99%E1%80%B1%E1%80%90%E1%80%B9%E1%80%90%E1%80%AC%E1%80%9E%E1%80%AF%E1%80%90%E1%80%BA%E1%80%A1%E1%80%94%E1%80%BE%E1%80%85%E1%80%BA%E1%80%81%E1%80%BB%E1%80%AF%E1%80%95%E1%80%BA.pdf" },
+            { t: "စိတ်၏အညစ်အကြေးများကို ဖယ်ရှားခြင်း", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/003-UOWL-Sutadhamma-2011-02-13-SateEiAhNyitAhKayeMyar.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/06/56-Dr-Nandamala-SaitEiAhNyitAhKayeMyarKoPawelSharChin.pdf" },
+            { t: "မြတ်ဗုဒ္ဒဒေသနာနှင့်‌ယနေ့ကမ္ဘာ", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/002-UOWL-Sutadhamma-MyatBuddhaNhitYaNaeKabar.mp3", p: "https://dhammadownload.com/File-Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/UOWL-A4-Book2.pdf" },
+            { t: "သမထနှင့် ဝိပဿနာ", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/005-UOWL-Sutadhamma-2008-12-18-samatha-and-vipassana.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/06/Dr-Nandamalabhivamsa-ThaMaHtaNhintWiPaThaNar-compressed.pdf" }
+        ],
+        2: [
+            { t: "ဓမ္မအသိဖြင့် အကျိုးရှိရှိနေမည်", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/006-UOWL-Sutadhamma-2008-10-18-DhammaAhTheatPhyint.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/006-Dr-Nandamalabhivamsa-DhammarAThiPhinAkyoChiChiNayMyi.pdf" },
+            { t: "စိတ်၏အတွေးများ", a: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/Level%E1%81%82-%E1%80%85%E1%80%AD%E1%80%90%E1%80%BA%E1%81%8F%E1%80%A1%E1%80%90%E1%80%BD%E1%80%B1%E1%80%B8%E1%80%99%E1%80%BB%E1%80%AC%E1%80%B8.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/007-UOWL-Sutadhamma-2009-02-04-SaitEiAhTwayMyar.pdf" },
+            { t: "ဥပုသ်စောင့်ခြင်း အဓိပ္ပာယ်", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/008-UOWL-Sutadhamma-2009-04-02-AuPokeSauntChinAhDatePel.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/008-UOWL-Sutadhamma-2009-04-02-AuPokeSauntChinAhDatePel.pdf" },
+            { t: "ခန္ဓသုတ်အနှစ်ချုပ်", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/009-UOWL-Sutadhamma-2010-03-18-KhandaThoatAhNyitCholte.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/009-UOWL-Sutadhamma-2010-03-18-KhandaThoatAhNyitCholte.pdf" },
+            { t: "လူတိုင်းကျင့်ရန် သတိပဠာန်", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/010-UOWL-Sutadhamma-2009-04-16-LuTainKyinkYanThaTiPaHtan.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/010-UOWL-Sutadhamma-2009-04-16-LuTainKyinkYanThaTiPaHtan.pdf" }
+        ],
+        3: [
+            { t: "သူတော်ကောင်းတို့၏ စိတ်နေသဘောထား", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/011-UOWL-Sutadhamma-2008-11-25-ThuTawKaungToIiSaitNayThaBawHtar.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/011-UOWL-Sutadhamma-2008-11-25-ThuTawKaungToIiSaitNayThaBawHtar.pdf" },
+            { t: "ဘာသာတရားလိုက်နာကျင့်သုံးခြင်း၏ ရည်ရွယ်ချက်", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/012-UOWL-Sutadhamma-2010-10-05-BarTharTaYarLiteNarKyintThoneChinAiYeeYwarChat.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/012-UOWL-Sutadhamma-2010-10-05-BarTharTaYarLiteNarKyintThoneChinAiYeeYwarChat.pdf" },
+            { t: "စိတ်၏ထွက်ပေါက်များ", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/013-UOWL-Sutadhamma-2009-12-01-SaitEiHtawkPaukMyar.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/013-UOWL-Sutadhamma-2009-12-01-SaitEiHtawkPaukMyar.pdf" },
+            { t: "ရတနာသုတ် အနှစ်ချုပ်", a: "https://dhammadownload.com/MP3Library/University-Of-Wisdom-Land/Diploma-in-Sutadhamma/014-1-UOWL-Sutadhamma-2010-07-03-YadaNaThoteAhNhitChote-1.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/014-UOWL-Sutadhamma-2010-07-03-YadaNaThoteAhNhitChote.pdf" },
+            { t: "ရှင်အာနန္ဒာ၏ ဝိပဿနာ", a: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/Level%E1%81%83-%E1%80%9B%E1%80%BE%E1%80%84%E1%80%BA%E1%80%A1%E1%80%AC%E1%80%94%E1%80%94%E1%80%B9%E1%80%92%E1%80%AC%E1%81%8F%E1%80%9D%E1%80%AD%E1%80%95%E1%80%BF%E1%80%94%E1%80%AC.mp3", p: "https://www.universitywisdomland.edu.mm/wp-content/uploads/2022/07/015-UOWL-Sutadhamma-2010-04-03-AshinArNandaEiVipassana.pdf" }
+        ]
+    };
+
+    const audioEl = document.getElementById('audio');
+    const cpPlay = document.getElementById('cp-play');
+    const cpFill = document.getElementById('cp-fill');
+    const cpThumb = document.getElementById('cp-thumb');
+    const cpCur = document.getElementById('cp-cur');
+    const cpDur = document.getElementById('cp-dur');
+    const cpVol = document.getElementById('cp-vol');
+    const cpVolIcon = document.getElementById('cp-vol-icon');
+    const cpSeekWrap = document.getElementById('cp-seek-wrap');
+
+    function fmt(s) {
+        if (isNaN(s)) return '0:00';
+        const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+        return `${m}:${sec.toString().padStart(2,'0')}`;
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+        const pct = audioEl.duration ? (audioEl.currentTime / audioEl.duration) * 100 : 0;
+        cpFill.style.width = pct + '%';
+        cpThumb.style.left = pct + '%';
+        cpCur.textContent = fmt(audioEl.currentTime);
+    });
+    audioEl.addEventListener('loadedmetadata', () => { cpDur.textContent = fmt(audioEl.duration); });
+    audioEl.addEventListener('play', () => { cpPlay.textContent = '⏸'; });
+    audioEl.addEventListener('pause', () => { cpPlay.textContent = '▶'; });
+    audioEl.addEventListener('ended', () => { cpPlay.textContent = '▶'; });
+
+    cpSeekWrap.addEventListener('click', e => {
+        const rect = cpSeekWrap.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        if (audioEl.duration) audioEl.currentTime = pct * audioEl.duration;
+    });
+
+    cpVol.addEventListener('input', () => {
+        audioEl.volume = cpVol.value;
+        cpVolIcon.textContent = cpVol.value == 0 ? '🔇' : cpVol.value < 0.5 ? '🔉' : '🔊';
+    });
+
+    function togglePlay() {
+        audioEl.paused ? audioEl.play().catch(()=>{}) : audioEl.pause();
+    }
+    function skipAudio(sec) { audioEl.currentTime = Math.max(0, audioEl.currentTime + sec); }
+    function toggleMute() {
+        audioEl.muted = !audioEl.muted;
+        cpVolIcon.textContent = audioEl.muted ? '🔇' : '🔊';
+    }
+
+    function load(lvl) {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        ttsPlayingId = null;
+        document.getElementById('shop-page').style.display = 'none';
+        document.getElementById('center-page').style.display = 'none';
+        document.getElementById('courses-page').style.display = 'none';
+        document.getElementById('list').style.display = 'block';
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        const activeBtn = document.getElementById('b' + lvl);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        const list = document.getElementById('list');
+        list.innerHTML = '';
+
+        lessonData[lvl].forEach((item, i) => {
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            card.style.animationDelay = `${i * 0.06}s`;
+
+            // Get filename from URL for download
+            const audioFilename = item.a.split('/').pop() || 'audio.mp3';
+            const pdfFilename = item.p.split('/').pop() || 'document.pdf';
+
+            card.innerHTML = `
+                <div class="card-top" onclick="openPlayer(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                    <div class="num-box">${String(i + 1).padStart(2, '0')}</div>
+                    <div class="lesson-text">${item.t}</div>
+                    <span class="card-arrow">›</span>
+                </div>
+                <div class="card-actions">
+                    <a class="dl-btn" href="${item.a}" download="${audioFilename}" title="Audio Download">
+                        <span class="dl-icon">🎵</span> Audio ရယူမည်
+                    </a>
+                    <a class="dl-btn" href="${item.p}" download="${pdfFilename}" target="_blank" title="PDF Download">
+                        <span class="dl-icon">📄</span> PDF ရယူမည်
+                    </a>
+                </div>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    let currentPdfUrl = '';
+    let pdfTimer = null;
+
+    function loadPdf(url) {
+        const pdfFrame = document.getElementById('pdf');
+        const pdfLoading = document.getElementById('pdf-loading');
+        const pdfError = document.getElementById('pdf-error');
+
+        // Reset — hide error, show spinner, hide iframe until ready
+        pdfLoading.classList.remove('hide');
+        pdfLoading.style.display = 'flex';
+        pdfError.style.display = 'none';
+        pdfFrame.style.display = 'none';
+        document.getElementById('pdf-open-btn').href = url;
+
+        // Clear old timers
+        if (pdfTimer) clearTimeout(pdfTimer);
+
+        const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+        pdfFrame.src = '';
+        pdfFrame.src = viewerUrl;
+
+        let loaded = false;
+
+        // onload fires when iframe responds (even Google Docs viewer)
+        pdfFrame.onload = () => {
+            if (loaded) return;
+            loaded = true;
+            if (pdfTimer) clearTimeout(pdfTimer);
+            // Small delay so content paints before we reveal
+            setTimeout(() => {
+                pdfLoading.classList.add('hide');
+                pdfError.style.display = 'none';
+                pdfFrame.style.display = 'block';
+                setTimeout(() => { pdfLoading.style.display = 'none'; }, 400);
+            }, 600);
+        };
+
+        // Timeout fallback — 12s
+        pdfTimer = setTimeout(() => {
+            if (loaded) return;
+            pdfLoading.style.display = 'none';
+            pdfFrame.style.display = 'none';
+            pdfError.style.display = 'flex';
+        }, 12000);
+    }
+
+    function reloadPdf() {
+        if (currentPdfUrl) loadPdf(currentPdfUrl);
+    }
+
+    let currentTrackItem = null;
+
+    function openPlayer(item) {
+        currentTrackItem = item;
+        document.getElementById('player-page').classList.remove('hidden');
+        document.getElementById('mini-player').classList.add('hidden');
+        document.getElementById('p-title').textContent = item.t;
+        audioEl.src = item.a;
+        cpPlay.textContent = '▶';
+        cpFill.style.width = '0%';
+        cpThumb.style.left = '0%';
+        cpCur.textContent = '0:00';
+        cpDur.textContent = '0:00';
+        document.getElementById('dl-audio').href = item.a;
+        document.getElementById('dl-pdf').href = item.p;
+        document.getElementById('player-page').scrollTop = 0;
+        audioEl.play().catch(() => {});
+
+        // PDF
+        currentPdfUrl = item.p;
+        loadPdf(item.p);
+
+        document.getElementById('mini-title').textContent = item.t;
+        updateMediaSession(item);
+    }
+
+    function closePlayer() {
+        document.getElementById('player-page').classList.add('hidden');
+        // Audio keeps playing in background — show mini player instead of pausing.
+        if (currentTrackItem && audioEl.src) {
+            document.getElementById('mini-player').classList.remove('hidden');
+            document.getElementById('mini-play').textContent = audioEl.paused ? '▶' : '⏸';
+        }
+    }
+
+    function reopenPlayer() {
+        if (!currentTrackItem) return;
+        document.getElementById('player-page').classList.remove('hidden');
+        document.getElementById('mini-player').classList.add('hidden');
+        document.getElementById('player-page').scrollTop = 0;
+    }
+
+    // ── MEDIA SESSION (background play + notification UI) ──
+    const SPLASH_ARTWORK = 'https://i.ibb.co/LDh3jzBD/Sayadaw-nandamalabhivamsa.jpg';
+
+    function updateMediaSession(item) {
+        if (!('mediaSession' in navigator)) return;
+
+        navigator.mediaSession.metadata = new MediaMetadata({
+            title: item.t,
+            artist: 'ဆရာတော် ဒေါက်တာနန္ဒမာလာဘိဝံသ',
+            album: 'University of Wisdom Land · သုတဓမ္မ ဒီပလိုမာ',
+            artwork: [
+                { src: SPLASH_ARTWORK, sizes: '96x96',   type: 'image/jpeg' },
+                { src: SPLASH_ARTWORK, sizes: '192x192', type: 'image/jpeg' },
+                { src: SPLASH_ARTWORK, sizes: '256x256', type: 'image/jpeg' },
+                { src: SPLASH_ARTWORK, sizes: '384x384', type: 'image/jpeg' },
+                { src: SPLASH_ARTWORK, sizes: '512x512', type: 'image/jpeg' }
+            ]
+        });
+
+        navigator.mediaSession.setActionHandler('play', () => { audioEl.play().catch(()=>{}); });
+        navigator.mediaSession.setActionHandler('pause', () => { audioEl.pause(); });
+        navigator.mediaSession.setActionHandler('previoustrack', () => { skipAudio(-10); });
+        navigator.mediaSession.setActionHandler('nexttrack', () => { skipAudio(10); });
+        navigator.mediaSession.setActionHandler('seekbackward', (d) => { skipAudio(-(d.seekOffset || 10)); });
+        navigator.mediaSession.setActionHandler('seekforward', (d) => { skipAudio(d.seekOffset || 10); });
+        try {
+            navigator.mediaSession.setActionHandler('seekto', (d) => {
+                if (d.fastSeek && 'fastSeek' in audioEl) { audioEl.fastSeek(d.seekTime); return; }
+                audioEl.currentTime = d.seekTime;
+            });
+        } catch (e) {}
+    }
+
+    audioEl.addEventListener('play', () => {
+        if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+        const mp = document.getElementById('mini-play');
+        if (mp) mp.textContent = '⏸';
+    });
+    audioEl.addEventListener('pause', () => {
+        if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+        const mp = document.getElementById('mini-play');
+        if (mp) mp.textContent = '▶';
+    });
+    audioEl.addEventListener('timeupdate', () => {
+        if (!('mediaSession' in navigator) || !audioEl.duration || isNaN(audioEl.duration)) return;
+        try {
+            navigator.mediaSession.setPositionState({
+                duration: audioEl.duration,
+                playbackRate: audioEl.playbackRate,
+                position: Math.min(audioEl.currentTime, audioEl.duration)
+            });
+        } catch (e) {}
+        const mf = document.getElementById('mini-fill');
+        if (mf && audioEl.duration) mf.style.width = ((audioEl.currentTime / audioEl.duration) * 100) + '%';
+    });
+
+    // Keep audio alive on mobile browsers when tab is hidden/screen locked
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !audioEl.paused) {
+            // no-op: leaving audio element untouched lets playback continue
+        }
+    });
+
+    function toggleTheme() {
+        const isDark = !document.body.hasAttribute('data-theme') || document.body.getAttribute('data-theme') !== 'light';
+        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+    }
+
+    // ── SHOP ──────────────────────────────────────────────
+    const TG_TOKEN = '8346172329:AAEH17reK-yuAfDHBuHgp438a86f0bzxugY';
+    const TG_CHAT  = '7090370846';
+
+    // 🔧 Supabase Project URL နဲ့ anon public key ကို ဒီနေရာမှာထည့်ပါ
+    // (admin.html ထဲမှာလည်း အတူတူထည့်ပေးရပါမည်)
+    const SUPABASE_URL = 'https://unrpimrgaeljtnkvjtty.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_dlMC8ZEzI_kYjYiDnz9V3g_ggIdhBI4';
+
+    const sb = (SUPABASE_URL.indexOf('PASTE_YOUR') !== 0)
+      ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // API မချိတ်ဆက်ရသေးလျှင် ဒါမှမဟုတ် load မရသေးလျှင် ယာယီပြသရန် fallback data
+    let books = [
+        { id: 1, name: 'သုတဓမ္မဒီပလိုမာ (Level-1)', price: 4500, img: 'https://i.ibb.co/60PVTLDH/dama-level-1-1.webp' },
+        { id: 2, name: 'သုတဓမ္မဒီပလိုမာ (Level-2)', price: 4500, img: 'https://i.ibb.co/1tp4frXL/level-2-1.webp' },
+        { id: 3, name: 'သုတဓမ္မဒီပလိုမာ (Level-3)', price: 4500, img: 'https://i.ibb.co/hJdg1vqR/level-3-1.webp' },
+        { id: 4, name: 'လောကသားတို့အတွက် မြတ်ဗုဒ္ဓ၏ကြိုးပမ်းချက် (ပထမတွဲ)', price: 35000, img: 'https://i.ibb.co/R4pL2ZdG/download-9.jpg' },
+        { id: 5, name: 'လောကသားတို့အတွက် မြတ်ဗုဒ္ဓ၏ကြိုးပမ်းချက် (ဒုတိယတွဲ)', price: 35000, img: 'https://i.ibb.co/PZrpBKJd/download-10.jpg' },
+        { id: 6, name: 'လောကသားတို့အတွက် မြတ်ဗုဒ္ဓ၏ကြိုးပမ်းချက် (တတိယတွဲ)', price: 35000, img: 'https://i.ibb.co/jkbGTWgR/img178.jpg' },
+        { id: 7, name: 'လောကသားတို့အတွက် မြတ်ဗုဒ္ဓ၏ကြိုးပမ်းချက် (စတုတ္ထတွဲ)', price: 35000, img: 'https://i.ibb.co/2YZvkK3z/img127.jpg' },
+    ];
+
+    let paymentSettings = {
+        kbz_name: 'Daw Moe Kyi', kbz_number: '09453301116',
+        wave_name: 'Aung Thein Lin', wave_number: '09453301116'
+    };
+
+    let selectedBooks = {};
+    let shopDataLoaded = false;
+
+    function applyPaymentSettingsToUI() {
+        const kbzEl  = document.getElementById('kbz-detail');
+        const waveEl = document.getElementById('wave-detail');
+        if (kbzEl)  kbzEl.textContent  = paymentSettings.kbz_number  + ' · ' + paymentSettings.kbz_name;
+        if (waveEl) waveEl.textContent = paymentSettings.wave_number + ' · ' + paymentSettings.wave_name;
+    }
+
+    async function loadShopData() {
+        if (!sb) {
+            applyPaymentSettingsToUI();
+            return; // Supabase config မထည့်ရသေးလျှင် fallback data ကိုသာသုံးမည်
+        }
+        try {
+            const [bRes, sRes] = await Promise.all([
+                sb.from('books').select('*').order('id', { ascending: true }),
+                sb.from('settings').select('*').eq('id', 1).single()
+            ]);
+            if (bRes.data && bRes.data.length) books = bRes.data;
+            if (sRes.data && !sRes.error) paymentSettings = Object.assign(paymentSettings, sRes.data);
+        } catch (e) {
+            console.error('Shop data load failed, using fallback:', e);
+        }
+        shopDataLoaded = true;
+        applyPaymentSettingsToUI();
+        renderBooks();
+        updateSelectionUI();
+    }
+
+    // ── New bookstore grid: search + filter state ──
+    let bookFilter = 'all';
+
+    function setBookFilter(f) {
+        bookFilter = f;
+        document.querySelectorAll('.shop-filter-chip').forEach(c => {
+            c.classList.toggle('active', c.dataset.filter === f);
+        });
+        renderBooks();
+    }
+
+    function getFilteredBooks() {
+        const q = (document.getElementById('book-search')?.value || '').trim().toLowerCase();
+        return books.filter(b => {
+            if (q && !b.name.toLowerCase().includes(q)) return false;
+            if (bookFilter === 'selected') return !!selectedBooks[b.id];
+            if (bookFilter === 'diploma') return b.name.includes('ဒီပလိုမာ');
+            if (bookFilter === 'other') return !b.name.includes('ဒီပလိုမာ');
+            return true;
+        });
+    }
+
+    function renderBooks() {
+        const el = document.getElementById('book-list');
+        const list = getFilteredBooks();
+        if (!list.length) {
+            el.innerHTML = `<div class="shop-empty">😔 စာအုပ်မတွေ့ပါ</div>`;
+            return;
+        }
+        el.innerHTML = list.map(b => `
+          <div id="bcard-${b.id}" class="book-tile ${selectedBooks[b.id] ? 'selected' : ''}" onclick="toggleBook(${b.id})">
+            <div class="book-cover-wrap">
+              <img src="${b.img}" alt="${b.name}" loading="lazy">
+              <div class="book-cover-fade"></div>
+              <div class="book-badge-price">💰 ${b.price.toLocaleString()}</div>
+              <div class="book-check-circle">✓</div>
+            </div>
+            <div class="book-info">
+              <div class="book-name">${b.name}</div>
+              <div class="book-sub-row">
+                <span class="book-price-text">${b.price.toLocaleString()} ကျပ်</span>
+                <span class="book-select-tag">${selectedBooks[b.id] ? '✓ ရွေးပြီး' : '+ ရွေးမည်'}</span>
+              </div>
+            </div>
+          </div>`).join('');
+    }
+
+    function toggleBook(id) {
+        if (selectedBooks[id]) {
+            delete selectedBooks[id];
+        } else {
+            selectedBooks[id] = books.find(b => b.id === id);
+        }
+        updateSelectionUI();
+        if (bookFilter === 'selected') renderBooks();
+    }
+
+    function updateSelectionUI() {
+        books.forEach(b => {
+            const card = document.getElementById('bcard-' + b.id);
+            if (!card) return;
+            card.classList.toggle('selected', !!selectedBooks[b.id]);
+            const tag = card.querySelector('.book-select-tag');
+            if (tag) tag.textContent = selectedBooks[b.id] ? '✓ ရွေးပြီး' : '+ ရွေးမည်';
+        });
+        const list = Object.values(selectedBooks);
+        const total = list.reduce((s, b) => s + b.price, 0);
+        document.getElementById('sh-total').textContent = total.toLocaleString() + ' ကျပ်';
+        document.getElementById('sh-selected-books').innerHTML =
+            list.length ? list.map(b => `<span style="display:inline-block;background:rgba(255,208,74,0.12);color:var(--gold);border-radius:6px;padding:2px 8px;margin:2px;font-size:0.8rem;">${b.name}</span>`).join('') : 'အပေါ်မှ စာအုပ်ရွေးပါ →';
+
+        // Show/hide the sticky continue bar based on selection count
+        const bar = document.getElementById('shop-continue-bar');
+        const countEl = document.getElementById('shop-continue-count');
+        if (bar) {
+            if (list.length > 0 && document.getElementById('order-form-wrap').style.display === 'none') {
+                bar.style.display = 'block';
+                if (countEl) countEl.textContent = list.length + ' ခု ရွေးထားသည်';
+            } else if (list.length === 0) {
+                bar.style.display = 'none';
+            }
+        }
+    }
+
+    function showOrderForm() {
+        document.getElementById('book-list').style.display = 'none';
+        document.getElementById('shop-search-wrap-el')?.style && (document.getElementById('shop-search-wrap-el').style.display = 'none');
+        const searchWrap = document.querySelector('.shop-search-wrap');
+        const filterRow = document.getElementById('shop-filter-row');
+        if (searchWrap) searchWrap.style.display = 'none';
+        if (filterRow) filterRow.style.display = 'none';
+        document.getElementById('shop-continue-bar').style.display = 'none';
+        document.getElementById('order-form-wrap').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideOrderForm() {
+        document.getElementById('order-form-wrap').style.display = 'none';
+        const searchWrap = document.querySelector('.shop-search-wrap');
+        const filterRow = document.getElementById('shop-filter-row');
+        if (searchWrap) searchWrap.style.display = 'block';
+        if (filterRow) filterRow.style.display = 'flex';
+        document.getElementById('book-list').style.display = 'grid';
+        updateSelectionUI();
+    }
+
+    function openShop() {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        ttsPlayingId = null;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('b-shop').classList.add('active');
+        document.getElementById('list').style.display = 'none';
+        document.getElementById('center-page').style.display = 'none';
+        document.getElementById('courses-page').style.display = 'none';
+        document.getElementById('shop-page').style.display = 'block';
+        hideOrderForm();
+        renderBooks();
+        updateSelectionUI();
+        if (!shopDataLoaded) loadShopData();
+    }
+
+    function closeShop() {
+        document.getElementById('shop-page').style.display = 'none';
+        document.getElementById('center-page').style.display = 'none';
+        document.getElementById('list').style.display = 'block';
+    }
+
+    // ── PAYMENT ───────────────────────────────────────────
+    let selectedPayment = '';
+    let screenshotFile  = null;
+
+    function selectPayment(type) {
+        selectedPayment = type;
+        ['kbz','wave'].forEach(t => {
+            const card  = document.getElementById('pay-' + t);
+            const check = document.getElementById('pcheck-' + t);
+            if (t === type) {
+                card.style.borderColor   = 'var(--gold)';
+                card.style.background    = 'rgba(255,208,74,0.07)';
+                check.style.background   = 'var(--gold)';
+                check.style.borderColor  = 'var(--gold)';
+                check.textContent        = '✓';
+                check.style.color        = '#0d0a1a';
+                check.style.fontSize     = '0.7rem';
+                check.style.display      = 'flex';
+                check.style.alignItems   = 'center';
+                check.style.justifyContent = 'center';
+            } else {
+                card.style.borderColor   = 'var(--border)';
+                card.style.background    = 'var(--surface2)';
+                check.style.background   = 'transparent';
+                check.style.borderColor  = 'var(--border)';
+                check.textContent        = '';
+            }
+        });
+    }
+
+    function onScreenshot(input) {
+        if (!input.files || !input.files[0]) return;
+        screenshotFile = input.files[0];
+        const reader = new FileReader();
+        reader.onload = e => {
+            document.getElementById('screenshot-img').src = e.target.result;
+            document.getElementById('screenshot-preview').style.display = 'block';
+            document.getElementById('screenshot-text').textContent = '✅ ' + screenshotFile.name;
+            document.getElementById('screenshot-label').style.borderColor = 'var(--gold)';
+        };
+        reader.readAsDataURL(screenshotFile);
+    }
+    // ── END PAYMENT ───────────────────────────────────────
+
+    async function submitOrder() {
+        const name    = document.getElementById('sh-name').value.trim();
+        const phone   = document.getElementById('sh-phone').value.trim();
+        const address = document.getElementById('sh-address').value.trim();
+        const note    = document.getElementById('sh-note').value.trim();
+        const list    = Object.values(selectedBooks);
+        const btn     = document.getElementById('sh-submit-btn');
+
+        if (!name || !phone || !address) {
+            showMsg('⚠️ နာမည်၊ ဖုန်း၊ လိပ်စာ ဖြည့်ပါ', '#e0445a'); return;
+        }
+        if (!list.length) {
+            showMsg('⚠️ စာအုပ်အနည်းဆုံး တစ်အုပ်ရွေးပါ', '#e0445a'); return;
+        }
+        if (!selectedPayment) {
+            showMsg('⚠️ KBZ Pay / Wave Pay ရွေးပါ', '#e0445a'); return;
+        }
+        if (!screenshotFile) {
+            showMsg('⚠️ ငွေလွှဲ Screenshot တင်ပါ', '#e0445a'); return;
+        }
+
+        btn.disabled    = true;
+        btn.textContent = '⏳ တင်နေသည်...';
+
+        const total    = list.reduce((s, b) => s + b.price, 0);
+        const payLabel = selectedPayment === 'kbz'
+            ? 'KBZ Pay (' + paymentSettings.kbz_number + ' · ' + paymentSettings.kbz_name + ')'
+            : 'Wave Pay (' + paymentSettings.wave_number + ' · ' + paymentSettings.wave_name + ')';
+        const booksTxt = list.map((b, i) => (i+1) + '. ' + b.name + ' — ' + b.price.toLocaleString() + ' ကျပ်').join('\n');
+        const caption  = '🛍️ *New Order*\n\n'
+                       + '👤 နာမည်: ' + name + '\n'
+                       + '📞 ဖုန်း: ' + phone + '\n'
+                       + '📍 လိပ်စာ: ' + address + '\n\n'
+                       + '📚 *ရွေးသော စာအုပ်များ:*\n' + booksTxt + '\n\n'
+                       + '💳 ငွေလွှဲမှု: ' + payLabel + '\n'
+                       + '💰 *စုစုပေါင်း: ' + total.toLocaleString() + ' ကျပ်*'
+                       + (note ? '\n\n💬 မှတ်ချက်: ' + note : '');
+
+        try {
+            // Send screenshot + caption as one message via sendPhoto
+            const fd = new FormData();
+            fd.append('chat_id', TG_CHAT);
+            fd.append('photo', screenshotFile, screenshotFile.name);
+            fd.append('caption', caption);
+            fd.append('parse_mode', 'Markdown');
+
+            const res  = await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendPhoto', {
+                method: 'POST',
+                body: fd
+            });
+            const data = await res.json();
+
+            if (data.ok) {
+                showMsg('✅ Order တင်ပြီးပါပြီ! မကြာမီ ဆက်သွယ်ပေးပါမည်။', 'var(--gold)');
+
+                // Order ကို Supabase ထဲမှာလည်း မှတ်တမ်းတင်ထားမည် (fire-and-forget)
+                if (sb) {
+                    sb.from('orders').insert({
+                        name, phone, address, note,
+                        books: booksTxt, payment: payLabel, total
+                    }).then(({ error }) => {
+                        if (error) console.error('Order log failed:', error);
+                    });
+                }
+
+                // Reset form
+                document.getElementById('sh-name').value    = '';
+                document.getElementById('sh-phone').value   = '';
+                document.getElementById('sh-address').value = '';
+                document.getElementById('sh-note').value    = '';
+                document.getElementById('screenshot-preview').style.display = 'none';
+                document.getElementById('screenshot-text').textContent = 'ဒီနေရာကို နှိပ်ပြီး ပုံတင်ပါ';
+                document.getElementById('screenshot-label').style.borderColor = 'var(--border)';
+                document.getElementById('sh-screenshot').value = '';
+                screenshotFile   = null;
+                selectedPayment  = '';
+                selectedBooks    = {};
+                selectPayment('');
+                updateSelectionUI();
+                setTimeout(hideOrderForm, 1600);
+            } else {
+                showMsg('❌ မပို့နိုင်ဘူး — ' + (data.description || 'Internet စစ်ပါ'), '#e0445a');
+            }
+        } catch(e) {
+            showMsg('❌ Error: ' + e.message, '#e0445a');
+        }
+        btn.disabled    = false;
+        btn.textContent = '📨 Order တင်မည်';
+    }
+
+    function showMsg(text, color) {
+        const el = document.getElementById('sh-msg');
+        el.style.display = 'block';
+        el.style.color   = color;
+        el.textContent   = text;
+    }
+    // ── END SHOP ──────────────────────────────────────────
+
+    // ── OLD QUESTIONS (မေးခွန်းဟောင်း) ────────────────────
+    let qnLevel = 1;
+    let qnData = { 1: [], 2: [], 3: [] };
+    let qnLoaded = { 1: false, 2: false, 3: false };
+    const qnOpen = {};
+
+    async function loadQuestions(level) {
+        const el = document.getElementById('qn-list');
+        el.innerHTML = `<div style="text-align:center;padding:30px 10px;color:var(--text-dim);font-size:0.85rem;">⏳ Loading...</div>`;
+        if (!sb) {
+            qnData[level] = [];
+            qnLoaded[level] = true;
+            renderQuestions();
+            return;
+        }
+        try {
+            const { data, error } = await sb.from('questions')
+                .select('*')
+                .eq('level', level)
+                .order('id', { ascending: true });
+            if (error) throw error;
+            qnData[level] = data || [];
+        } catch (e) {
+            console.error('Questions load failed:', e);
+            qnData[level] = [];
+        }
+        qnLoaded[level] = true;
+        renderQuestions();
+    }
+
+    // ── TEXT-TO-SPEECH (question + answer read-aloud) ──
+    let ttsUtterance = null;
+    let ttsPlayingId = null;
+    let ttsVoice = null;
+
+    function pickMyanmarVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = speechSynthesis.getVoices();
+        return voices.find(v => /my|myanmar|burmese/i.test(v.lang) || /my|myanmar|burmese/i.test(v.name)) || null;
+    }
+    if ('speechSynthesis' in window) {
+        speechSynthesis.onvoiceschanged = () => { ttsVoice = pickMyanmarVoice(); };
+        ttsVoice = pickMyanmarVoice();
+    }
+
+    function speakQuestion(id) {
+        if (!('speechSynthesis' in window)) {
+            alert('ဒီ browser မှာ Text-to-Speech ပံ့ပိုးမှု မရှိပါ');
+            return;
+        }
+        // If this same question is already playing, stop it (toggle off)
+        if (ttsPlayingId === id) {
+            speechSynthesis.cancel();
+            ttsPlayingId = null;
+            renderQuestions();
+            return;
+        }
+        const list = qnData[qnLevel] || [];
+        const q = list.find(x => x.id === id);
+        if (!q) return;
+
+        // Stop any other question currently reading
+        speechSynthesis.cancel();
+
+        const text = `မေးခွန်း။ ${q.question} ...... အဖြေ။ ${q.answer}`;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = ttsVoice ? ttsVoice.lang : 'my-MM';
+        if (ttsVoice) utter.voice = ttsVoice;
+        utter.rate = 0.95;
+        utter.pitch = 1;
+
+        utter.onstart = () => { ttsPlayingId = id; renderQuestions(); };
+        utter.onend   = () => { ttsPlayingId = null; renderQuestions(); };
+        utter.onerror = () => { ttsPlayingId = null; renderQuestions(); };
+
+        ttsUtterance = utter;
+        speechSynthesis.speak(utter);
+    }
+
+    function renderQuestions() {
+        const el = document.getElementById('qn-list');
+        const list = qnData[qnLevel] || [];
+        if (!list.length) {
+            el.innerHTML = `
+              <div style="text-align:center;padding:40px 10px;color:var(--text-dim);font-size:0.85rem;">
+                <div style="font-size:1.6rem;margin-bottom:10px;">⏳</div>
+                Level ${qnLevel} အတွက် မေးခွန်းဟောင်းများ မကြာမီ ထည့်သွင်းပေးပါမည်
+              </div>`;
+            return;
+        }
+        el.innerHTML = list.map((q, qi) => {
+            const isOpen = !!qnOpen[qnLevel + '-' + q.id];
+            const isSpeaking = ttsPlayingId === q.id;
+            return `
+            <div style="background:var(--surface);border:1px solid ${isOpen ? 'rgba(255,208,74,0.55)' : 'var(--border)'};border-radius:16px;overflow:hidden;transition:border-color 0.3s;">
+              <div onclick="toggleQuestion(${q.id})" style="display:flex;align-items:flex-start;gap:12px;padding:15px 16px;cursor:pointer;user-select:none;">
+                <button onclick="event.stopPropagation(); speakQuestion(${q.id});"
+                        style="min-width:30px;height:30px;border-radius:9px;background:${isSpeaking ? 'var(--gold)' : 'rgba(255,208,74,0.1)'};border:1px solid rgba(255,208,74,0.25);display:flex;align-items:center;justify-content:center;color:${isSpeaking ? '#0d0a1a' : 'var(--gold)'};font-size:0.8rem;flex-shrink:0;cursor:pointer;padding:0;transition:all 0.2s;">
+                  ${isSpeaking ? '⏸' : '▶'}
+                </button>
+                <div style="flex:1;font-size:0.9rem;font-weight:600;color:var(--text);line-height:1.5;">${q.question}</div>
+                <span style="color:${isOpen ? 'var(--gold)' : 'var(--text-dim)'};font-size:1rem;flex-shrink:0;transition:transform 0.3s;display:inline-block;transform:${isOpen ? 'rotate(180deg)' : 'rotate(0deg)'};margin-top:2px;">▼</span>
+              </div>
+              ${isOpen ? `
+              <div style="border-top:1px solid var(--border);padding:14px 16px 16px 58px;">
+                <div style="font-size:0.72rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">အဖြေ</div>
+                <div style="font-size:0.87rem;color:var(--text-dim);line-height:1.6;">${q.answer}</div>
+              </div>` : ''}
+            </div>`;
+        }).join('');
+    }
+
+    function toggleQuestion(id) {
+        const key = qnLevel + '-' + id;
+        qnOpen[key] = !qnOpen[key];
+        renderQuestions();
+    }
+
+    function onQnLevelChange() {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        ttsPlayingId = null;
+        qnLevel = Number(document.getElementById('qn-level-select').value);
+        if (!qnLoaded[qnLevel]) {
+            loadQuestions(qnLevel);
+        } else {
+            renderQuestions();
+        }
+    }
+
+    function openCenter() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('b-center').classList.add('active');
+        document.getElementById('list').style.display = 'none';
+        document.getElementById('shop-page').style.display = 'none';
+        document.getElementById('courses-page').style.display = 'none';
+        document.getElementById('center-page').style.display = 'block';
+        document.getElementById('qn-level-select').value = String(qnLevel);
+        if (!qnLoaded[qnLevel]) {
+            loadQuestions(qnLevel);
+        } else {
+            renderQuestions();
+        }
+    }
+    // ── END OLD QUESTIONS ─────────────────────────────────
+
+    // ── COURSES / POSTS (Facebook-style feed) ─────────────
+    let coursesLoaded = false;
+    const APP_AVATAR = 'https://i.ibb.co/LDh3jzBD/Sayadaw-nandamalabhivamsa.jpg';
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    // Turns plain text into safe HTML, auto-linking URLs so they stay clickable
+    function linkifyDescription(text) {
+        const escaped = escapeHtml(text || '');
+        const urlRegex = /(https?:\/\/[^\s<]+)/g;
+        return escaped.replace(urlRegex, (url) => {
+            // strip trailing punctuation that isn't part of the URL
+            let clean = url;
+            let trail = '';
+            const m = clean.match(/[).,!?:;]+$/);
+            if (m) { trail = m[0]; clean = clean.slice(0, -trail.length); }
+            return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${trail}`;
+        });
+    }
+
+    function formatPostDate(iso) {
+        try {
+            const d = new Date(iso);
+            return d.toLocaleDateString('my-MM', { year: 'numeric', month: 'short', day: 'numeric' });
+        } catch (e) { return ''; }
+    }
+
+    async function loadCourses() {
+        const el = document.getElementById('course-feed');
+        el.innerHTML = `<div class="post-empty">⏳ Loading...</div>`;
+        if (!sb) { el.innerHTML = `<div class="post-empty">Internet connection မရှိပါ</div>`; return; }
+        try {
+            const { data, error } = await sb.from('courses')
+                .select('*')
+                .order('created_at', { ascending: false });
+            if (error) throw error;
+            renderCourses(data || []);
+        } catch (e) {
+            console.error('Courses load failed:', e);
+            el.innerHTML = `<div class="post-empty">Load မရပါ — Internet စစ်ပါ</div>`;
+        }
+    }
+
+    function renderCourses(posts) {
+        const el = document.getElementById('course-feed');
+        if (!posts.length) {
+            el.innerHTML = `<div class="post-empty">🎓 သင်တန်းအသစ်များ မကြာမီ ထည့်သွင်းပေးပါမည်</div>`;
+            return;
+        }
+        el.innerHTML = posts.map((p, pi) => {
+            const images = Array.isArray(p.images) ? p.images : (p.images ? JSON.parse(p.images) : []);
+            let imagesHtml = '';
+            if (images.length) {
+                const shown = images.slice(0, 4);
+                const extra = images.length - 4;
+                const cls = images.length === 1 ? 'n1' : images.length === 2 ? 'n2' : images.length === 3 ? 'n3' : 'nmany';
+                imagesHtml = `<div class="post-images ${cls}">` + shown.map((src, i) => {
+                    const isLastWithMore = (i === 3 && extra > 0);
+                    const safeSrc = escapeHtml(src);
+                    if (isLastWithMore) {
+                        return `<div class="post-more-overlay" data-more="+${extra}" onclick='openLightboxGallery(${JSON.stringify(images).replace(/'/g, "&#39;")}, ${i})'><img src="${safeSrc}" loading="lazy"></div>`;
+                    }
+                    return `<img src="${safeSrc}" loading="lazy" onclick='openLightboxGallery(${JSON.stringify(images).replace(/'/g, "&#39;")}, ${i})'>`;
+                }).join('') + `</div>`;
+            }
+            const isLong = (p.description || '').length > 220 || (p.description || '').split('\n').length > 4;
+            const descHtml = p.description
+                ? `<div class="post-desc${isLong ? ' clamped' : ''}" id="pdesc-${pi}">${linkifyDescription(p.description)}</div>
+                   ${isLong ? `<button class="post-seemore" id="pmore-${pi}" onclick="toggleSeeMore(${pi})">See more</button>` : ''}`
+                : '';
+            return `
+            <div class="post-card">
+              <div class="post-header">
+                <img class="post-avatar" src="${APP_AVATAR}" alt="">
+                <div class="post-header-text">
+                  <div class="post-app-name">Dhamma Course</div>
+                  <div class="post-date">${formatPostDate(p.created_at)}</div>
+                </div>
+              </div>
+              ${p.title ? `<div class="post-title">${escapeHtml(p.title)}</div>` : ''}
+              ${descHtml}
+              ${imagesHtml}
+            </div>`;
+        }).join('');
+    }
+
+    function toggleSeeMore(pi) {
+        const el = document.getElementById('pdesc-' + pi);
+        const btn = document.getElementById('pmore-' + pi);
+        if (!el || !btn) return;
+        el.classList.toggle('clamped');
+        btn.textContent = el.classList.contains('clamped') ? 'See more' : 'See less';
+    }
+
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+    function openLightboxGallery(images, idx) {
+        lightboxImages = images;
+        lightboxIndex = idx;
+        document.getElementById('img-lightbox-img').src = images[idx];
+        document.getElementById('img-lightbox').classList.add('show');
+    }
+    function closeLightbox() {
+        document.getElementById('img-lightbox').classList.remove('show');
+    }
+
+    function openCourses() {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        ttsPlayingId = null;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('b-courses').classList.add('active');
+        document.getElementById('list').style.display = 'none';
+        document.getElementById('shop-page').style.display = 'none';
+        document.getElementById('center-page').style.display = 'none';
+        document.getElementById('courses-page').style.display = 'block';
+        if (!coursesLoaded) {
+            coursesLoaded = true;
+            loadCourses();
+        }
+    }
+    // ── END COURSES / POSTS ────────────────────────────────
+
+    window.onload = () => {
+        load(1);
+
+        // Splash — fade out then fully remove
+        const splash = document.getElementById('splash');
+        setTimeout(() => {
+            splash.classList.add('hide-splash');
+            setTimeout(() => { splash.style.display = 'none'; }, 850);
+        }, 2800);
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+                .catch(err => console.log('SW error:', err));
+        }
+    };
+</script>
+</body>
+</html>
